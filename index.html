@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Браузер VK</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@vkontakte/vk-bridge@2.6.0/dist/browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Заголовок приложения -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🌐 Браузер VK</h1>
+                <div class="header-controls">
+                    <button id="backBtn" class="nav-btn" disabled>←</button>
+                    <button id="forwardBtn" class="nav-btn" disabled>→</button>
+                    <button id="refreshBtn" class="nav-btn">🔄</button>
+                    <button id="fullscreenBtn" class="nav-btn" title="Полноэкранный режим">⛶</button>
+                    <button id="printBtn" class="nav-btn" title="Печать">🖨️</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Панель адресной строки -->
+        <div class="address-bar-container">
+            <div class="address-bar">
+                <input type="url" id="urlInput" placeholder="Введите адрес сайта или поисковый запрос..." value="https://vk.com">
+                <button id="goBtn" class="go-btn">Перейти</button>
+                <button id="homeBtn" class="nav-btn" title="Домашняя страница">🏠</button>
+                <button id="settingsBtn" class="nav-btn" title="Настройки">⚙️</button>
+            </div>
+            <div class="bookmarks-bar">
+                <button class="bookmark-btn" data-url="https://vk.com">VK</button>
+                <button class="bookmark-btn" data-url="https://google.com">Google</button>
+                <button class="bookmark-btn" data-url="https://yandex.ru">Яндекс</button>
+                <button class="bookmark-btn" data-url="https://github.com">GitHub</button>
+            </div>
+        </div>
+
+        <!-- Основная область браузера -->
+        <main class="browser-main">
+            <div class="browser-tabs">
+                <div class="tab active" data-tab="1">
+                    <span class="tab-title">Новая вкладка</span>
+                    <button class="close-tab">×</button>
+                </div>
+                <button class="new-tab-btn">+</button>
+            </div>
+            
+            <div class="browser-content">
+                <iframe id="browserFrame" src="https://vk.com" allow="fullscreen; camera; microphone; geolocation; payment; usb; autoplay; encrypted-media"></iframe>
+            </div>
+        </main>
+
+        <!-- Статусная строка -->
+        <footer class="status-bar">
+            <div class="status-info">
+                <span id="statusText">Готов</span>
+                <span id="pageInfo">vk.com</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для настроек -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Настройки браузера</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="homePage">Домашняя страница:</label>
+                    <input type="url" id="homePage" value="https://vk.com">
+                </div>
+                <div class="setting-group">
+                    <label for="searchEngine">Поисковая система:</label>
+                    <select id="searchEngine">
+                        <option value="google">Google</option>
+                        <option value="yandex">Яндекс</option>
+                        <option value="bing">Bing</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="blockAds"> Блокировать рекламу
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn-primary">Сохранить</button>
+                <button id="cancelSettings" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="browser-extensions.js"></script>
+</body>
+</html>
